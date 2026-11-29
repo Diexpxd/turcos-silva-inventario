@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Respaldos')}"></head>
+<body>
+<header th:replace="~{fragmentos :: menu('respaldos')}"></header>
+<main>
+<div th:replace="~{fragmentos :: avisos}"></div>
+
+<section>
+  <h2>Respaldos</h2>
+  <p>Se guarda un respaldo automático todos los días a las 23:00 y se conservan los últimos 30.
+     Si está configurada la carpeta de Google Drive, cada respaldo también se copia ahí.</p>
+  <form th:action="@{/respaldos}" method="post"><button>Respaldar ahora</button></form>
+
+  <p th:if="${archivos.isEmpty()}">Todavía no hay respaldos.</p>
+  <table th:if="${!archivos.isEmpty()}">
+    <tr><th>Archivo</th><th>Tamaño</th><th>Drive</th><th>Restaurar</th></tr>
+    <tr th:each="a : ${archivos}">
+      <td th:text="${a.nombre}"></td>
+      <td class="num" th:text="${a.kb + ' KB'}"></td>
+      <td th:text="${a.enDrive} ? 'Copiado' : 'Solo en la PC'"></td>
+      <td>
+        <form class="linea" th:action="@{/respaldos/restaurar}" method="post">
+          <input type="hidden" name="nombre" th:value="${a.nombre}">
+          <input name="confirmacion" placeholder="Escribe RESTAURAR" aria-label="Confirmación" required>
+          <button class="secundario">Restaurar</button>
+        </form>
+      </td>
+    </tr>
+  </table>
+  <p class="aviso">Restaurar reemplaza todos los datos actuales por los del respaldo. Antes de hacerlo,
+     la aplicación guarda un respaldo del estado actual por si hay que regresar.</p>
+</section>
+</main>
+</body>
+</html>

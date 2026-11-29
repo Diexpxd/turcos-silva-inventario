@@ -15,6 +15,7 @@
     <a sec:authorize="hasRole('DUENO')" th:href="@{/compras}" th:classappend="${activo == 'compras'} ? 'activo'">Compras</a>
     <a sec:authorize="hasRole('DUENO')" th:href="@{/recetas}" th:classappend="${activo == 'recetas'} ? 'activo'">Recetas</a>
     <a sec:authorize="hasRole('DUENO')" th:href="@{/catalogo}" th:classappend="${activo == 'catalogo'} ? 'activo'">Catálogo</a>
+    <a sec:authorize="hasRole('DUENO')" th:href="@{/respaldos}" th:classappend="${activo == 'respaldos'} ? 'activo'">Respaldos</a>
     <a sec:authorize="hasRole('DUENO')" th:href="@{/usuarios}" th:classappend="${activo == 'usuarios'} ? 'activo'">Usuarios</a>
   </nav>
   <span class="quien"><span sec:authentication="name">usuario</span>
