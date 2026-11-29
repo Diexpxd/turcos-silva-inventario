@@ -13,6 +13,7 @@
   <nav>
     <a th:href="@{/}" th:classappend="${activo == 'inicio'} ? 'activo'">Inventario</a>
     <a sec:authorize="hasRole('DUENO')" th:href="@{/compras}" th:classappend="${activo == 'compras'} ? 'activo'">Compras</a>
+    <a sec:authorize="hasRole('DUENO')" th:href="@{/catalogo}" th:classappend="${activo == 'catalogo'} ? 'activo'">Catálogo</a>
     <a sec:authorize="hasRole('DUENO')" th:href="@{/usuarios}" th:classappend="${activo == 'usuarios'} ? 'activo'">Usuarios</a>
   </nav>
   <span class="quien"><span sec:authentication="name">usuario</span>

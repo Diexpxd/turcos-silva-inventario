@@ -47,12 +47,21 @@ class SeguridadWebTest {
     void empleadoNoEntraAPantallasDelDueno() throws Exception {
         mvc.perform(get("/usuarios")).andExpect(status().isForbidden());
         mvc.perform(get("/compras")).andExpect(status().isForbidden());
+        mvc.perform(get("/catalogo")).andExpect(status().isForbidden());
+    }
+
+    @Test
+    @WithMockUser(username = "empleado", roles = "EMPLEADO")
+    void empleadoPuedeBuscarEnExistencias() throws Exception {
+        mvc.perform(get("/").param("q", "harina")).andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Buscar insumo")));
     }
 
     @Test
     @WithMockUser(username = "dueno", roles = "DUENO")
     void duenoVeUsuarios() throws Exception {
         mvc.perform(get("/usuarios")).andExpect(status().isOk());
+        mvc.perform(get("/catalogo")).andExpect(status().isOk());
     }
 
     @Test
