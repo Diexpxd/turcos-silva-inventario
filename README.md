@@ -1,4 +1,5 @@
 # Turcos Silva - Inventario
+[![CI](https://github.com/Diexpxd/turcos-silva-inventario/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/Diexpxd/turcos-silva-inventario/actions/workflows/ci.yml)
 
 Sistema web de inventario y producción para una panadería familiar (proyecto integrador, Tecmilenio).
 
@@ -10,7 +11,7 @@ Controla los insumos, las entradas y mermas, las recetas por tanda y la producci
 
 - Java 21 y Spring Boot 4 (Web MVC, Data JPA, Security, Thymeleaf, Validation)
 - MySQL en producción y H2 en memoria para pruebas
-- JUnit 5 para las pruebas; Travis CI las corre en cada push y pull request
+- JUnit 5 para las pruebas; GitHub Actions las corre en cada push y pull request
 
 ## Cómo correrlo
 
@@ -31,3 +32,7 @@ DB_URL=jdbc:mysql://localhost:3306/turcos_silva DB_USER=turcos_app DB_PASSWORD=.
 - `develop`: integración.
 - Una rama por tarea (`feature/...`) con pull request hacia `develop`.
 - Las tareas son issues con etiquetas y tiempo estimado; el tablero vive en Zube.
+
+## Arquitectura
+
+![Diagrama de arquitectura](docs/arquitectura.png)
