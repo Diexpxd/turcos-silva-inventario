@@ -1,0 +1,30 @@
+# Integración continua: compila y corre las pruebas JUnit en cada push y pull request.
+name: CI
+
+on:
+  push:
+    branches: [develop, master, 'feature/**']
+  pull_request:
+    branches: [develop, master]
+
+jobs:
+  pruebas:
+    name: Compilar y pruebas JUnit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Pruebas (mvnw test)
+        run: |
+          chmod +x mvnw
+          ./mvnw -B test
+      - name: Guardar reporte de pruebas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-junit
+          path: target/surefire-reports/
