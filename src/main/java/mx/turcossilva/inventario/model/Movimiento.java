@@ -52,7 +52,7 @@ public class Movimiento {
         this.motivo = motivo;
         this.usuario = usuario;
         this.fecha = LocalDateTime.now();
-        if (tipo == TipoMovimiento.ENTRADA) {
+        if (tipo.suma()) {
             insumo.sumar(cantidad);
         } else {
             insumo.restar(cantidad);
@@ -68,6 +68,12 @@ public class Movimiento {
             throw new IllegalArgumentException("La merma necesita un motivo");
         }
         return new Movimiento(insumo, TipoMovimiento.MERMA, cantidad, null, motivo, usuario);
+    }
+
+    /** Ajuste por conteo físico: la diferencia (contado - sistema) define si suma o resta. */
+    public static Movimiento ajuste(Insumo insumo, BigDecimal diferencia, String motivo, String usuario) {
+        TipoMovimiento tipo = diferencia.signum() > 0 ? TipoMovimiento.AJUSTE_POSITIVO : TipoMovimiento.AJUSTE_NEGATIVO;
+        return new Movimiento(insumo, tipo, diferencia.abs(), null, motivo, usuario);
     }
 
     public static Movimiento produccion(Insumo insumo, BigDecimal cantidad, String producto, String usuario) {

@@ -22,24 +22,55 @@ public class InventarioService {
 
     private final InsumoRepository insumos;
     private final MovimientoRepository movimientos;
+    private final BitacoraService bitacora;
 
-    public InventarioService(InsumoRepository insumos, MovimientoRepository movimientos) {
+    public InventarioService(InsumoRepository insumos, MovimientoRepository movimientos, BitacoraService bitacora) {
         this.insumos = insumos;
         this.movimientos = movimientos;
+        this.bitacora = bitacora;
     }
 
     /** Entrada capturada en la unidad base del insumo. */
     @Transactional
     public Movimiento registrarEntrada(Long insumoId, BigDecimal cantidad, BigDecimal costo, String usuario) {
         Insumo insumo = buscar(insumoId);
-        return movimientos.save(Movimiento.entrada(insumo, cantidad, costo, usuario));
+        return entrada(insumo, cantidad, costo, usuario);
     }
 
     /** Entrada capturada en cualquier unidad compatible, por ejemplo kg para un insumo en g (F2.1). */
     @Transactional
     public Movimiento registrarEntrada(Long insumoId, BigDecimal cantidad, Unidad unidad, BigDecimal costo, String usuario) {
         Insumo insumo = buscar(insumoId);
-        return movimientos.save(Movimiento.entrada(insumo, aBase(cantidad, unidad, insumo), costo, usuario));
+        return entrada(insumo, aBase(cantidad, unidad, insumo), costo, usuario);
+    }
+
+    private Movimiento entrada(Insumo insumo, BigDecimal cantidad, BigDecimal costo, String usuario) {
+        Movimiento m = movimientos.save(Movimiento.entrada(insumo, cantidad, costo, usuario));
+        bitacora.registrar(usuario, "Entrada", insumo.getNombre() + ": +" + Unidad.formatear(cantidad, insumo.getUnidad())
+                + (costo == null ? "" : " por $" + costo));
+        return m;
+    }
+
+    /**
+     * Conteo físico (F2.7): deja la existencia igual a lo contado y guarda la diferencia
+     * como ajuste. Si coincide, solo lo anota en la bitácora.
+     */
+    @Transactional
+    public Movimiento registrarConteo(Long insumoId, BigDecimal contado, Unidad unidad, String usuario) {
+        Insumo insumo = buscar(insumoId);
+        if (contado == null || contado.signum() < 0) {
+            throw new IllegalArgumentException("Lo contado no puede ser negativo");
+        }
+        BigDecimal enBase = contado.signum() == 0 ? BigDecimal.ZERO : unidad.aBase(contado, insumo.getUnidad());
+        BigDecimal antes = insumo.getExistencia();
+        BigDecimal diferencia = enBase.subtract(antes);
+        String detalle = "Conteo físico: había " + Unidad.formatear(antes, insumo.getUnidad())
+                + ", se contó " + Unidad.formatear(enBase, insumo.getUnidad());
+        bitacora.registrar(usuario, "Conteo", insumo.getNombre() + ". " + detalle);
+        if (diferencia.signum() == 0) {
+            return null;
+        }
+        return movimientos.save(Movimiento.ajuste(insumo, diferencia, detalle, usuario));
     }
 
     @Transactional
@@ -58,7 +89,10 @@ public class InventarioService {
         if (cantidad != null && insumo.getExistencia().compareTo(cantidad) < 0) {
             throw new InsumoInsuficienteException(List.of(insumo.getNombre()));
         }
-        return movimientos.save(Movimiento.merma(insumo, cantidad, motivo, usuario));
+        Movimiento m = movimientos.save(Movimiento.merma(insumo, cantidad, motivo, usuario));
+        bitacora.registrar(usuario, "Merma", insumo.getNombre() + ": -" + Unidad.formatear(cantidad, insumo.getUnidad())
+                + " (" + motivo + ")");
+        return m;
     }
 
     @Transactional(readOnly = true)
