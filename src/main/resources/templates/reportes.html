@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Reportes')}"></head>
+<body>
+<header th:replace="~{fragmentos :: menu('reportes')}"></header>
+<main>
+<div th:replace="~{fragmentos :: avisos}"></div>
+<p th:if="${error}" class="aviso error" th:text="${error}"></p>
+
+<section>
+  <h2>Reportes</h2>
+  <form class="filtro" th:action="@{/reportes}" method="get">
+    <label>Desde <input type="date" name="desde" th:value="${desde}" required></label>
+    <label>Hasta <input type="date" name="hasta" th:value="${hasta}" required></label>
+    <button>Ver</button>
+    <a class="boton" th:href="@{/reportes/excel(desde=${desde},hasta=${hasta})}">Descargar Excel</a>
+  </form>
+</section>
+
+<section>
+  <h3>Consumo de insumos</h3>
+  <p th:if="${consumo.isEmpty()}">No hubo producción en estas fechas.</p>
+  <table th:if="${!consumo.isEmpty()}">
+    <tr><th>Insumo</th><th>Consumido</th></tr>
+    <tr th:each="c : ${consumo}"><td th:text="${c.insumo.nombre}"></td><td class="num" th:text="${c.texto}"></td></tr>
+  </table>
+</section>
+
+<section>
+  <h3>Producción, ventas y sobrante</h3>
+  <p th:if="${cierres.isEmpty()}">No hay producción ni ventas en estas fechas.</p>
+  <table th:if="${!cierres.isEmpty()}">
+    <tr><th>Fecha</th><th>Producto</th><th>Producido</th><th>Vendido</th><th>Sobrante</th></tr>
+    <tr th:each="c : ${cierres}">
+      <td th:text="${c.fecha}"></td><td th:text="${c.producto.nombre}"></td>
+      <td class="num" th:text="${c.producido}"></td><td class="num" th:text="${c.vendido}"></td>
+      <td class="num" th:text="${c.sobrante}"></td>
+    </tr>
+  </table>
+</section>
+
+<section>
+  <h3>Merma y su costo</h3>
+  <p>El costo se calcula con el costo promedio de las compras del insumo.</p>
+  <p th:if="${mermas.isEmpty()}">No hubo merma en estas fechas.</p>
+  <table th:if="${!mermas.isEmpty()}">
+    <tr><th>Fecha</th><th>Insumo</th><th>Cantidad</th><th>Motivo</th><th>Usuario</th><th>Costo</th></tr>
+    <tr th:each="m : ${mermas}">
+      <td th:text="${#temporals.format(m.fecha, 'yyyy-MM-dd HH:mm')}"></td>
+      <td th:text="${m.insumo.nombre}"></td><td class="num" th:text="${m.texto}"></td>
+      <td th:text="${m.motivo}"></td><td th:text="${m.usuario}"></td>
+      <td class="num" th:text="${m.costo != null} ? ${'$' + #numbers.formatDecimal(m.costo, 1, 'COMMA', 2, 'POINT')} : 'Sin costo de compra'"></td>
+    </tr>
+    <tr class="total"><th colspan="5">Total</th>
+      <th class="num" th:text="${'$' + #numbers.formatDecimal(costoMermas, 1, 'COMMA', 2, 'POINT')}"></th></tr>
+  </table>
+</section>
+</main>
+</body>
+</html>
