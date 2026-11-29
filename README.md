@@ -32,3 +32,7 @@ DB_URL=jdbc:mysql://localhost:3306/turcos_silva DB_USER=turcos_app DB_PASSWORD=.
 - `develop`: integración.
 - Una rama por tarea (`feature/...`) con pull request hacia `develop`.
 - Las tareas son issues con etiquetas y tiempo estimado; el tablero vive en Zube.
+
+## Arquitectura
+
+![Diagrama de arquitectura](docs/arquitectura.png)
