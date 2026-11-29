@@ -1,7 +1,6 @@
 package mx.turcossilva.inventario.web;
 
 import mx.turcossilva.inventario.repository.ProductoRepository;
-import mx.turcossilva.inventario.service.InsumoInsuficienteException;
 import mx.turcossilva.inventario.service.InventarioService;
 import mx.turcossilva.inventario.service.ProduccionService;
 import org.springframework.security.core.Authentication;
@@ -64,12 +63,6 @@ public class InicioController {
     }
 
     private String ejecutar(RedirectAttributes msg, Runnable accion, String exito) {
-        try {
-            accion.run();
-            msg.addFlashAttribute("ok", exito);
-        } catch (InsumoInsuficienteException | IllegalArgumentException | IllegalStateException e) {
-            msg.addFlashAttribute("error", e.getMessage());
-        }
-        return "redirect:/";
+        return Acciones.ejecutar(msg, accion, exito, "redirect:/");
     }
 }
