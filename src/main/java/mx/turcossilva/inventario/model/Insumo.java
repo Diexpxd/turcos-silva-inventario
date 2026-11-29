@@ -31,6 +31,12 @@ public class Insumo {
     }
 
     public Insumo(String nombre, String unidad, BigDecimal minimo, Proveedor proveedor) {
+        if (!Unidad.BASES.contains(unidad)) {
+            throw new IllegalArgumentException("La unidad base debe ser g, ml o pza");
+        }
+        if (minimo == null || minimo.signum() < 0) {
+            throw new IllegalArgumentException("El mínimo no puede ser negativo");
+        }
         this.nombre = nombre;
         this.unidad = unidad;
         this.minimo = minimo;
@@ -55,4 +61,16 @@ public class Insumo {
     public BigDecimal getExistencia() { return existencia; }
     public BigDecimal getMinimo() { return minimo; }
     public Proveedor getProveedor() { return proveedor; }
+
+    public String getExistenciaTexto() { return Unidad.formatear(existencia, unidad); }
+    public String getMinimoTexto() { return Unidad.formatear(minimo, unidad); }
+
+    public void setMinimo(BigDecimal minimo) {
+        if (minimo == null || minimo.signum() < 0) {
+            throw new IllegalArgumentException("El mínimo no puede ser negativo");
+        }
+        this.minimo = minimo;
+    }
+
+    public void setProveedor(Proveedor proveedor) { this.proveedor = proveedor; }
 }

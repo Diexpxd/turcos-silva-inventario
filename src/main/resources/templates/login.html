@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Iniciar sesión')}"></head>
+<body class="login">
+<main class="tarjeta">
+  <h1>Turcos Silva</h1>
+  <p class="sub">Inventario y producción</p>
+  <div th:replace="~{fragmentos :: avisos}"></div>
+  <form th:action="@{/login}" method="post">
+    <label>Usuario <input name="username" autocomplete="username" required autofocus></label>
+    <label>Contraseña <input name="password" type="password" autocomplete="current-password" required></label>
+    <button>Entrar</button>
+  </form>
+  <p class="nota">La sesión se cierra sola tras 15 minutos sin uso.</p>
+</main>
+</body>
+</html>

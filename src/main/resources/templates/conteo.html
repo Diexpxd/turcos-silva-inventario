@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Conteo físico')}"></head>
+<body>
+<header th:replace="~{fragmentos :: menu('conteo')}"></header>
+<main>
+<div th:replace="~{fragmentos :: avisos}"></div>
+
+<section>
+  <h2>Conteo físico</h2>
+  <p>Cuenta lo que hay en el almacén y escríbelo aquí. La existencia queda igual a lo contado y la
+     diferencia se guarda como ajuste en los movimientos y en la bitácora.</p>
+  <form class="linea" th:action="@{/conteo}" method="post">
+    <select name="insumoId" aria-label="Insumo">
+      <option th:each="i : ${insumos}" th:value="${i.id}" th:text="${i.nombre + ' (' + i.unidad + ')'}"></option>
+    </select>
+    <input name="contado" type="number" min="0" step="0.001" placeholder="Cantidad contada" aria-label="Cantidad contada" required>
+    <select name="unidad" aria-label="Unidad">
+      <option th:each="u : ${unidades}" th:value="${u.simbolo}" th:text="${u.simbolo}"></option>
+    </select>
+    <button>Guardar conteo</button>
+  </form>
+</section>
+
+<section>
+  <h3>Lo que dice el sistema</h3>
+  <table>
+    <tr><th>Insumo</th><th>Existencia</th></tr>
+    <tr th:each="i : ${insumos}">
+      <td th:text="${i.nombre}"></td><td class="num" th:text="${i.existenciaTexto}"></td>
+    </tr>
+  </table>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Usuarios')}"></head>
+<body>
+<header th:replace="~{fragmentos :: menu('usuarios')}"></header>
+<main>
+  <h1>Usuarios</h1>
+  <div th:replace="~{fragmentos :: avisos}"></div>
+
+  <table>
+    <tr><th>Usuario</th><th>Rol</th><th>Estado</th><th>Nueva contraseña</th><th></th></tr>
+    <tr th:each="u : ${usuarios}" th:classappend="${!u.activo} ? 'inactivo'">
+      <td th:text="${u.username}"></td>
+      <td th:text="${u.rol.name() == 'DUENO'} ? 'Dueño' : 'Empleado'"></td>
+      <td th:text="${u.activo} ? 'Activo' : 'De baja'"></td>
+      <td>
+        <form class="linea" th:action="@{/usuarios/{id}/password(id=${u.id})}" method="post">
+          <input name="password" type="password" minlength="8" placeholder="Mínimo 8 caracteres" required>
+          <button class="secundario">Cambiar</button>
+        </form>
+      </td>
+      <td>
+        <form th:action="@{/usuarios/{id}/activo(id=${u.id})}" method="post">
+          <input type="hidden" name="activo" th:value="${!u.activo}">
+          <button class="secundario" th:text="${u.activo} ? 'Dar de baja' : 'Reactivar'"></button>
+        </form>
+      </td>
+    </tr>
+  </table>
+  <p class="nota">La baja no borra al usuario: su historial se conserva y ya no puede entrar.</p>
+
+  <section class="formas">
+    <form th:action="@{/usuarios}" method="post">
+      <h3>Nuevo usuario</h3>
+      <input name="username" placeholder="Usuario (ej. maria)" required>
+      <input name="password" type="password" minlength="8" placeholder="Contraseña (mínimo 8)" required>
+      <select name="rol">
+        <option value="EMPLEADO">Empleado</option>
+        <option value="DUENO">Dueño</option>
+      </select>
+      <button>Crear</button>
+    </form>
+  </section>
+</main>
+</body>
+</html>

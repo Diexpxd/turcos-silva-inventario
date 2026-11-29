@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="cabeza(titulo)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${titulo} + ' - Turcos Silva'">Turcos Silva</title>
+  <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body>
+
+<header th:fragment="menu(activo)" class="barra">
+  <a class="marca" th:href="@{/}">Turcos Silva</a>
+  <nav>
+    <a th:href="@{/}" th:classappend="${activo == 'inicio'} ? 'activo'">Inventario</a>
+    <a th:href="@{/ventas}" th:classappend="${activo == 'ventas'} ? 'activo'">Cierre del día</a>
+    <a sec:authorize="hasRole('DUENO')" th:href="@{/compras}" th:classappend="${activo == 'compras'} ? 'activo'">Compras</a>
+    <a sec:authorize="hasRole('DUENO')" th:href="@{/recetas}" th:classappend="${activo == 'recetas'} ? 'activo'">Recetas</a>
+    <a sec:authorize="hasRole('DUENO')" th:href="@{/catalogo}" th:classappend="${activo == 'catalogo'} ? 'activo'">Catálogo</a>
+    <a sec:authorize="hasRole('DUENO')" th:href="@{/reportes}" th:classappend="${activo == 'reportes'} ? 'activo'">Reportes</a>
+    <a sec:authorize="hasRole('DUENO')" th:href="@{/conteo}" th:classappend="${activo == 'conteo'} ? 'activo'">Conteo</a>
+    <a sec:authorize="hasRole('DUENO')" th:href="@{/bitacora}" th:classappend="${activo == 'bitacora'} ? 'activo'">Bitácora</a>
+    <a sec:authorize="hasRole('DUENO')" th:href="@{/respaldos}" th:classappend="${activo == 'respaldos'} ? 'activo'">Respaldos</a>
+    <a sec:authorize="hasRole('DUENO')" th:href="@{/usuarios}" th:classappend="${activo == 'usuarios'} ? 'activo'">Usuarios</a>
+  </nav>
+  <span class="quien"><span sec:authentication="name">usuario</span>
+    <small sec:authorize="hasRole('DUENO')">dueño</small><small sec:authorize="hasRole('EMPLEADO')">empleado</small></span>
+  <form th:action="@{/logout}" method="post"><button class="secundario">Salir</button></form>
+</header>
+
+<div th:fragment="avisos">
+  <p class="aviso ok" th:if="${ok}" th:text="${ok}"></p>
+  <p class="aviso error" th:if="${error}" th:text="${error}"></p>
+</div>
+
+</body>
+</html>

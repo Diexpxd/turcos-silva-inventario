@@ -1,7 +1,7 @@
 package mx.turcossilva.inventario.web;
 
+import mx.turcossilva.inventario.model.Unidad;
 import mx.turcossilva.inventario.repository.ProductoRepository;
-import mx.turcossilva.inventario.service.InsumoInsuficienteException;
 import mx.turcossilva.inventario.service.InventarioService;
 import mx.turcossilva.inventario.service.ProduccionService;
 import org.springframework.security.core.Authentication;
@@ -28,9 +28,12 @@ public class InicioController {
     }
 
     @GetMapping("/")
-    public String inicio(Model model) {
+    public String inicio(@RequestParam(required = false) String q, Model model) {
         model.addAttribute("alertas", inventario.bajoMinimo());
         model.addAttribute("insumos", inventario.existencias());
+        model.addAttribute("filtrados", inventario.existencias(q));
+        model.addAttribute("q", q == null ? "" : q);
+        model.addAttribute("unidades", Unidad.values());
         model.addAttribute("productos", productos.findAll());
         return "inicio";
     }
@@ -42,17 +45,17 @@ public class InicioController {
     }
 
     @PostMapping("/entradas")
-    public String entrada(@RequestParam Long insumoId, @RequestParam BigDecimal cantidad,
+    public String entrada(@RequestParam Long insumoId, @RequestParam BigDecimal cantidad, @RequestParam String unidad,
                           @RequestParam(required = false) BigDecimal costo,
                           Authentication auth, RedirectAttributes msg) {
-        return ejecutar(msg, () -> inventario.registrarEntrada(insumoId, cantidad, costo, auth.getName()),
+        return ejecutar(msg, () -> inventario.registrarEntrada(insumoId, cantidad, Unidad.de(unidad), costo, auth.getName()),
                 "Entrada registrada");
     }
 
     @PostMapping("/mermas")
-    public String merma(@RequestParam Long insumoId, @RequestParam BigDecimal cantidad, @RequestParam String motivo,
-                        Authentication auth, RedirectAttributes msg) {
-        return ejecutar(msg, () -> inventario.registrarMerma(insumoId, cantidad, motivo, auth.getName()),
+    public String merma(@RequestParam Long insumoId, @RequestParam BigDecimal cantidad, @RequestParam String unidad,
+                        @RequestParam String motivo, Authentication auth, RedirectAttributes msg) {
+        return ejecutar(msg, () -> inventario.registrarMerma(insumoId, cantidad, Unidad.de(unidad), motivo, auth.getName()),
                 "Merma registrada");
     }
 
@@ -64,12 +67,6 @@ public class InicioController {
     }
 
     private String ejecutar(RedirectAttributes msg, Runnable accion, String exito) {
-        try {
-            accion.run();
-            msg.addFlashAttribute("ok", exito);
-        } catch (InsumoInsuficienteException | IllegalArgumentException | IllegalStateException e) {
-            msg.addFlashAttribute("error", e.getMessage());
-        }
-        return "redirect:/";
+        return Acciones.ejecutar(msg, accion, exito, "redirect:/");
     }
 }

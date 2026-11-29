@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Cierre del día')}"></head>
+<body>
+<header th:replace="~{fragmentos :: menu('ventas')}"></header>
+<main>
+<div th:replace="~{fragmentos :: avisos}"></div>
+
+<section>
+  <h2>Cierre del día</h2>
+  <form class="filtro" th:action="@{/ventas}" method="get">
+    <label>Día <input type="date" name="fecha" th:value="${fecha}" th:max="${hoy}"></label>
+    <button>Ver</button>
+  </form>
+  <p>Al cerrar, escribe cuántas piezas se vendieron de cada pan. El sobrante se calcula solo:
+     producido menos vendido.</p>
+
+  <table>
+    <tr><th>Producto</th><th>Producido</th><th>Vendido</th><th>Sobrante</th></tr>
+    <tr th:each="f : ${filas}">
+      <td th:text="${f.producto.nombre}"></td>
+      <td class="num" th:text="${f.producido}"></td>
+      <td>
+        <form class="linea" th:action="@{/ventas}" method="post" th:if="${f.producido > 0}">
+          <input type="hidden" name="productoId" th:value="${f.producto.id}">
+          <input type="hidden" name="fecha" th:value="${fecha}">
+          <input name="piezas" type="number" min="0" th:max="${f.producido}" th:value="${f.vendido}"
+                 th:attr="aria-label=${'Vendidas de ' + f.producto.nombre}" required>
+          <button>Guardar</button>
+        </form>
+        <span th:if="${f.producido == 0}">Sin producción</span>
+      </td>
+      <td class="num" th:text="${f.sobrante}"></td>
+    </tr>
+    <tr class="total">
+      <th>Total</th>
+      <th class="num" th:text="${totalProducido}"></th>
+      <th class="num" th:text="${totalVendido}"></th>
+      <th class="num" th:text="${totalSobrante}"></th>
+    </tr>
+  </table>
+</section>
+</main>
+</body>
+</html>

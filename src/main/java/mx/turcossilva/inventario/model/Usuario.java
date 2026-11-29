@@ -37,4 +37,5 @@ public class Usuario {
     public Rol getRol() { return rol; }
     public boolean isActivo() { return activo; }
     public void setActivo(boolean activo) { this.activo = activo; }
+    public void setPasswordHash(String passwordHash) { this.passwordHash = passwordHash; }
 }

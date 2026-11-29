@@ -1,34 +1,30 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Turcos Silva - Inventario</title>
-  <link rel="stylesheet" th:href="@{/css/estilo.css}">
-</head>
+<head th:replace="~{fragmentos :: cabeza('Inventario')}"></head>
 <body>
-<header>
-  <h1>Turcos Silva - Inventario</h1>
-  <span>Usuario: <b sec:authentication="name">usuario</b></span>
-  <a sec:authorize="hasRole('DUENO')" th:href="@{/compras}">Lista de compras</a>
-  <form th:action="@{/logout}" method="post"><button>Salir</button></form>
-</header>
-<p class="ok" th:if="${ok}" th:text="${ok}"></p>
-<p class="error" th:if="${error}" th:text="${error}"></p>
+<header th:replace="~{fragmentos :: menu('inicio')}"></header>
+<main>
+<div th:replace="~{fragmentos :: avisos}"></div>
 
 <section th:if="${!alertas.isEmpty()}" class="alertas">
   <h2>Insumos en o bajo el mínimo</h2>
-  <ul><li th:each="i : ${alertas}" th:text="${i.nombre + ': ' + i.existencia + ' ' + i.unidad + ' (mínimo ' + i.minimo + ')'}"></li></ul>
+  <ul><li th:each="i : ${alertas}" th:text="${i.nombre + ': ' + i.existenciaTexto + ' (mínimo ' + i.minimoTexto + ')'}"></li></ul>
 </section>
 
 <section>
   <h2>Existencias</h2>
-  <table>
+  <form class="filtro" th:action="@{/}" method="get">
+    <input name="q" th:value="${q}" placeholder="Buscar insumo (por ejemplo: harina)" aria-label="Buscar insumo">
+    <button>Buscar</button>
+    <a th:if="${!q.isEmpty()}" th:href="@{/}">Quitar filtro</a>
+  </form>
+  <p th:if="${filtrados.isEmpty()}">No hay insumos que coincidan con «<span th:text="${q}"></span>».</p>
+  <table th:if="${!filtrados.isEmpty()}">
     <tr><th>Insumo</th><th>Existencia</th><th>Mínimo</th><th>Proveedor</th></tr>
-    <tr th:each="i : ${insumos}">
+    <tr th:each="i : ${filtrados}" th:classappend="${i.estaBajoMinimo()} ? 'bajo'">
       <td th:text="${i.nombre}"></td>
-      <td th:text="${i.existencia + ' ' + i.unidad}"></td>
-      <td th:text="${i.minimo}"></td>
+      <td class="num" th:text="${i.existenciaTexto}"></td>
+      <td class="num" th:text="${i.minimoTexto}"></td>
       <td th:text="${i.proveedor.nombre}"></td>
     </tr>
   </table>
@@ -37,15 +33,17 @@
 <section class="formas">
   <form th:action="@{/entradas}" method="post">
     <h3>Registrar compra</h3>
-    <select name="insumoId"><option th:each="i : ${insumos}" th:value="${i.id}" th:text="${i.nombre}"></option></select>
+    <select name="insumoId"><option th:each="i : ${insumos}" th:value="${i.id}" th:text="${i.nombre + ' (' + i.unidad + ')'}"></option></select>
     <input name="cantidad" type="number" step="0.001" min="0.001" placeholder="Cantidad" required>
+    <select name="unidad" aria-label="Unidad"><option th:each="u : ${unidades}" th:value="${u.simbolo}" th:text="${u.simbolo}"></option></select>
     <input name="costo" type="number" step="0.01" min="0" placeholder="Costo total">
     <button>Guardar</button>
   </form>
   <form th:action="@{/mermas}" method="post">
     <h3>Registrar merma</h3>
-    <select name="insumoId"><option th:each="i : ${insumos}" th:value="${i.id}" th:text="${i.nombre}"></option></select>
+    <select name="insumoId"><option th:each="i : ${insumos}" th:value="${i.id}" th:text="${i.nombre + ' (' + i.unidad + ')'}"></option></select>
     <input name="cantidad" type="number" step="0.001" min="0.001" placeholder="Cantidad" required>
+    <select name="unidad" aria-label="Unidad"><option th:each="u : ${unidades}" th:value="${u.simbolo}" th:text="${u.simbolo}"></option></select>
     <input name="motivo" placeholder="Motivo" required>
     <button>Guardar</button>
   </form>
@@ -56,5 +54,6 @@
     <button>Guardar</button>
   </form>
 </section>
+</main>
 </body>
 </html>

@@ -1,17 +1,15 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lista de compras</title>
-  <link rel="stylesheet" th:href="@{/css/estilo.css}">
-</head>
+<head th:replace="~{fragmentos :: cabeza('Lista de compras')}"></head>
 <body>
-<header><h1>Lista de compras sugerida</h1><a th:href="@{/}">Volver</a></header>
+<header th:replace="~{fragmentos :: menu('compras')}"></header>
+<main>
+<h1>Lista de compras sugerida</h1>
 <p th:if="${lista.isEmpty()}">No hay insumos bajo el mínimo.</p>
 <section th:each="p : ${lista}">
   <h2 th:text="${p.key}">Proveedor</h2>
-  <ul><li th:each="i : ${p.value}" th:text="${i.nombre + ' (hay ' + i.existencia + ' ' + i.unidad + ', mínimo ' + i.minimo + ')'}"></li></ul>
+  <ul><li th:each="i : ${p.value}" th:text="${i.nombre + ' (hay ' + i.existenciaTexto + ', mínimo ' + i.minimoTexto + ')'}"></li></ul>
 </section>
+</main>
 </body>
 </html>
