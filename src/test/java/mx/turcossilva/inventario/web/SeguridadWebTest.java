@@ -48,6 +48,7 @@ class SeguridadWebTest {
         mvc.perform(get("/usuarios")).andExpect(status().isForbidden());
         mvc.perform(get("/compras")).andExpect(status().isForbidden());
         mvc.perform(get("/catalogo")).andExpect(status().isForbidden());
+        mvc.perform(get("/recetas")).andExpect(status().isForbidden());
     }
 
     @Test
@@ -62,6 +63,7 @@ class SeguridadWebTest {
     void duenoVeUsuarios() throws Exception {
         mvc.perform(get("/usuarios")).andExpect(status().isOk());
         mvc.perform(get("/catalogo")).andExpect(status().isOk());
+        mvc.perform(get("/recetas")).andExpect(status().isOk());
     }
 
     @Test

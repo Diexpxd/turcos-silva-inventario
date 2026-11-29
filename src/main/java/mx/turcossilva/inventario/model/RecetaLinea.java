@@ -24,13 +24,19 @@ public class RecetaLinea {
     }
 
     RecetaLinea(Producto producto, Insumo insumo, BigDecimal cantidadPorTanda) {
+        this.producto = producto;
+        this.insumo = insumo;
+        setCantidadPorTanda(cantidadPorTanda);
+    }
+
+    void setCantidadPorTanda(BigDecimal cantidadPorTanda) {
         if (cantidadPorTanda == null || cantidadPorTanda.signum() <= 0) {
             throw new IllegalArgumentException("La cantidad de la receta debe ser mayor que cero");
         }
-        this.producto = producto;
-        this.insumo = insumo;
         this.cantidadPorTanda = cantidadPorTanda;
     }
+
+    public String getCantidadTexto() { return Unidad.formatear(cantidadPorTanda, insumo.getUnidad()); }
 
     public Long getId() { return id; }
     public Insumo getInsumo() { return insumo; }
