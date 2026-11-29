@@ -1,0 +1,24 @@
+# Integración continua: compila y corre las pruebas JUnit en cada push y pull request.
+language: java
+dist: jammy
+
+before_install:
+  - sudo apt-get update -qq
+  - sudo apt-get install -y -qq openjdk-21-jdk
+  - export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+  - export PATH="$JAVA_HOME/bin:$PATH"
+  - chmod +x mvnw
+
+install: skip
+
+script:
+  - ./mvnw -B test
+
+branches:
+  only:
+    - develop
+    - master
+
+cache:
+  directories:
+    - $HOME/.m2
