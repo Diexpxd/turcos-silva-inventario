@@ -12,6 +12,7 @@
   <a class="marca" th:href="@{/}">Turcos Silva</a>
   <nav>
     <a th:href="@{/}" th:classappend="${activo == 'inicio'} ? 'activo'">Inventario</a>
+    <a th:href="@{/ventas}" th:classappend="${activo == 'ventas'} ? 'activo'">Cierre del día</a>
     <a sec:authorize="hasRole('DUENO')" th:href="@{/compras}" th:classappend="${activo == 'compras'} ? 'activo'">Compras</a>
     <a sec:authorize="hasRole('DUENO')" th:href="@{/recetas}" th:classappend="${activo == 'recetas'} ? 'activo'">Recetas</a>
     <a sec:authorize="hasRole('DUENO')" th:href="@{/catalogo}" th:classappend="${activo == 'catalogo'} ? 'activo'">Catálogo</a>

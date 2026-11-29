@@ -64,3 +64,4 @@ body.login .sub { margin-top: 2px; color: var(--gris); }
   th, td { padding: 6px; }
   .tabla-movil { overflow-x: auto; }
 }
+tr.total th { background: #f3e6d8; }
