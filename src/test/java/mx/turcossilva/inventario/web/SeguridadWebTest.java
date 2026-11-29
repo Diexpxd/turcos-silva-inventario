@@ -50,6 +50,8 @@ class SeguridadWebTest {
         mvc.perform(get("/catalogo")).andExpect(status().isForbidden());
         mvc.perform(get("/recetas")).andExpect(status().isForbidden());
         mvc.perform(get("/respaldos")).andExpect(status().isForbidden());
+        mvc.perform(get("/reportes")).andExpect(status().isForbidden());
+        mvc.perform(get("/ventas")).andExpect(status().isOk());
     }
 
     @Test
@@ -65,6 +67,9 @@ class SeguridadWebTest {
         mvc.perform(get("/usuarios")).andExpect(status().isOk());
         mvc.perform(get("/catalogo")).andExpect(status().isOk());
         mvc.perform(get("/recetas")).andExpect(status().isOk());
+        mvc.perform(get("/reportes")).andExpect(status().isOk());
+        mvc.perform(get("/reportes/excel").param("desde", "2026-01-01").param("hasta", "2026-01-31"))
+                .andExpect(status().isOk()).andExpect(header().string("Content-Disposition", org.hamcrest.Matchers.containsString(".xlsx")));
     }
 
     @Test
