@@ -49,6 +49,7 @@ class SeguridadWebTest {
         mvc.perform(get("/compras")).andExpect(status().isForbidden());
         mvc.perform(get("/catalogo")).andExpect(status().isForbidden());
         mvc.perform(get("/recetas")).andExpect(status().isForbidden());
+        mvc.perform(get("/respaldos")).andExpect(status().isForbidden());
     }
 
     @Test
