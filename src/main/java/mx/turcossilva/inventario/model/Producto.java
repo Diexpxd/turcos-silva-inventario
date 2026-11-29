@@ -27,11 +27,29 @@ public class Producto {
 
     public Producto(String nombre, int piezasPorTanda) {
         this.nombre = nombre;
-        this.piezasPorTanda = piezasPorTanda;
+        setPiezasPorTanda(piezasPorTanda);
     }
 
     public void agregarInsumo(Insumo insumo, BigDecimal cantidadPorTanda) {
         receta.add(new RecetaLinea(this, insumo, cantidadPorTanda));
+    }
+
+    /** Agrega el insumo a la receta o, si ya estaba, cambia su cantidad por tanda. */
+    public void ponerInsumo(Insumo insumo, BigDecimal cantidadPorTanda) {
+        receta.stream().filter(l -> l.getInsumo().getId().equals(insumo.getId())).findFirst()
+                .ifPresentOrElse(l -> l.setCantidadPorTanda(cantidadPorTanda),
+                        () -> agregarInsumo(insumo, cantidadPorTanda));
+    }
+
+    public boolean quitarLinea(Long lineaId) {
+        return receta.removeIf(l -> lineaId.equals(l.getId()));
+    }
+
+    public void setPiezasPorTanda(int piezasPorTanda) {
+        if (piezasPorTanda <= 0) {
+            throw new IllegalArgumentException("Una tanda debe rendir al menos una pieza");
+        }
+        this.piezasPorTanda = piezasPorTanda;
     }
 
     public Long getId() { return id; }
