@@ -1,5 +1,5 @@
 # Turcos Silva - Inventario
-n[![CI](https://github.com/Diexpxd/turcos-silva-inventario/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/Diexpxd/turcos-silva-inventario/actions/workflows/ci.yml)
+[![CI](https://github.com/Diexpxd/turcos-silva-inventario/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/Diexpxd/turcos-silva-inventario/actions/workflows/ci.yml)
 
 Sistema web de inventario y producción para una panadería familiar (proyecto integrador, Tecmilenio).
 
