@@ -1,11 +1,66 @@
-body { font-family: system-ui, sans-serif; margin: 0 auto; max-width: 960px; padding: 16px; color: #222; }
-header { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; border-bottom: 2px solid #c55a11; margin-bottom: 16px; }
-h1 { font-size: 1.4rem; margin-right: auto; }
-table { border-collapse: collapse; width: 100%; }
-th, td { border-bottom: 1px solid #ddd; padding: 6px; text-align: left; }
+:root {
+  --cafe: #7a3e12;
+  --naranja: #c55a11;
+  --crema: #fdf6ee;
+  --linea: #e6d9cb;
+  --texto: #2a211b;
+  --gris: #6d6259;
+  --verde: #e2efda;
+  --rojo: #fbe1d6;
+}
+* { box-sizing: border-box; }
+body { font-family: system-ui, "Segoe UI", sans-serif; margin: 0; background: var(--crema); color: var(--texto); }
+main { max-width: 1040px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 1.5rem; margin: 8px 0 12px; }
+h2 { font-size: 1.15rem; margin: 20px 0 8px; color: var(--cafe); }
+h3 { font-size: 1rem; margin: 0 0 4px; }
+
+.barra { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 16px;
+  background: var(--cafe); color: #fff; }
+.barra a { color: #fff; text-decoration: none; }
+.barra .marca { font-weight: 700; font-size: 1.1rem; }
+.barra nav { display: flex; flex-wrap: wrap; gap: 4px; flex: 1; }
+.barra nav a { padding: 6px 10px; border-radius: 6px; }
+.barra nav a:hover, .barra nav a.activo { background: rgba(255, 255, 255, .18); }
+.barra .quien small { opacity: .75; margin-left: 4px; }
+.barra form { margin: 0; }
+
+table { border-collapse: collapse; width: 100%; background: #fff; border: 1px solid var(--linea); }
+th, td { border-bottom: 1px solid var(--linea); padding: 7px 8px; text-align: left; vertical-align: middle; }
+th { background: #f6ebdf; font-size: .9rem; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr.bajo td { background: #fff1ea; }
+tr.inactivo td { color: var(--gris); }
+
 .formas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
-form { display: flex; flex-direction: column; gap: 6px; }
-header form { flex-direction: row; }
-input, select, button { padding: 8px; font-size: 1rem; }
-.ok { background: #e2efda; padding: 8px; }
-.error, .alertas { background: #fbe5d6; padding: 8px; }
+.formas form, .tarjeta { background: #fff; border: 1px solid var(--linea); border-radius: 10px; padding: 14px; }
+form { display: flex; flex-direction: column; gap: 8px; margin: 0; }
+form.linea { flex-direction: row; flex-wrap: wrap; align-items: center; }
+form.filtro { flex-direction: row; flex-wrap: wrap; align-items: end; gap: 10px; margin-bottom: 12px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: .9rem; color: var(--gris); }
+input, select, button { padding: 8px 10px; font-size: 1rem; border: 1px solid #cdbba8; border-radius: 6px; font: inherit; }
+input, select { background: #fff; }
+button { background: var(--naranja); color: #fff; border-color: var(--naranja); cursor: pointer; font-weight: 600; }
+button.secundario { background: #fff; color: var(--cafe); border-color: #cdbba8; font-weight: 500; }
+.barra button.secundario { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .5); }
+a.boton { display: inline-block; padding: 8px 12px; border-radius: 6px; background: var(--naranja); color: #fff; text-decoration: none; font-weight: 600; }
+
+.aviso { padding: 10px 12px; border-radius: 6px; margin: 8px 0; }
+.ok { background: var(--verde); }
+.error, .alertas { background: var(--rojo); }
+.alertas { padding: 10px 14px; border-radius: 8px; }
+.alertas h2 { margin-top: 0; }
+.nota { color: var(--gris); font-size: .9rem; }
+.chip { display: inline-block; padding: 1px 8px; border-radius: 10px; background: #f6ebdf; font-size: .85rem; }
+.chip.rojo { background: var(--rojo); }
+
+body.login { display: grid; place-items: center; min-height: 100vh; padding: 16px; }
+body.login .tarjeta { width: 100%; max-width: 360px; }
+body.login h1 { color: var(--cafe); margin-bottom: 0; }
+body.login .sub { margin-top: 2px; color: var(--gris); }
+
+@media (max-width: 640px) {
+  table { font-size: .9rem; }
+  th, td { padding: 6px; }
+  .tabla-movil { overflow-x: auto; }
+}

@@ -1,20 +1,10 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Turcos Silva - Inventario</title>
-  <link rel="stylesheet" th:href="@{/css/estilo.css}">
-</head>
+<head th:replace="~{fragmentos :: cabeza('Inventario')}"></head>
 <body>
-<header>
-  <h1>Turcos Silva - Inventario</h1>
-  <span>Usuario: <b sec:authentication="name">usuario</b></span>
-  <a sec:authorize="hasRole('DUENO')" th:href="@{/compras}">Lista de compras</a>
-  <form th:action="@{/logout}" method="post"><button>Salir</button></form>
-</header>
-<p class="ok" th:if="${ok}" th:text="${ok}"></p>
-<p class="error" th:if="${error}" th:text="${error}"></p>
+<header th:replace="~{fragmentos :: menu('inicio')}"></header>
+<main>
+<div th:replace="~{fragmentos :: avisos}"></div>
 
 <section th:if="${!alertas.isEmpty()}" class="alertas">
   <h2>Insumos en o bajo el mínimo</h2>
@@ -56,5 +46,6 @@
     <button>Guardar</button>
   </form>
 </section>
+</main>
 </body>
 </html>
