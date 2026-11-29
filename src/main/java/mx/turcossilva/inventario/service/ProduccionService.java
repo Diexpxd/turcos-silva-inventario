@@ -21,12 +21,14 @@ public class ProduccionService {
     private final ProductoRepository productos;
     private final ProduccionRepository producciones;
     private final MovimientoRepository movimientos;
+    private final BitacoraService bitacora;
 
     public ProduccionService(ProductoRepository productos, ProduccionRepository producciones,
-                             MovimientoRepository movimientos) {
+                             MovimientoRepository movimientos, BitacoraService bitacora) {
         this.productos = productos;
         this.producciones = producciones;
         this.movimientos = movimientos;
+        this.bitacora = bitacora;
     }
 
     @Transactional
@@ -56,6 +58,9 @@ public class ProduccionService {
             BigDecimal necesario = linea.getCantidadPorTanda().multiply(factor);
             movimientos.save(Movimiento.produccion(linea.getInsumo(), necesario, producto.getNombre(), usuario));
         }
-        return producciones.save(new Produccion(producto, tandas, usuario));
+        Produccion hecha = producciones.save(new Produccion(producto, tandas, usuario));
+        bitacora.registrar(usuario, "Producción", producto.getNombre() + ": " + tandas + " tanda(s), "
+                + hecha.getPiezas() + " piezas");
+        return hecha;
     }
 }

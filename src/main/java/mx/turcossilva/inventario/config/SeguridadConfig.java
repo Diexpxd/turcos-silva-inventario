@@ -22,7 +22,7 @@ public class SeguridadConfig {
     /** Pantallas que solo puede abrir el dueño. */
     static final String[] SOLO_DUENO = {
             "/compras/**", "/usuarios/**", "/recetas/**", "/catalogo/**", "/reportes/**",
-            "/bitacora/**", "/respaldos/**"
+            "/bitacora/**", "/conteo/**", "/respaldos/**"
     };
 
     @Bean

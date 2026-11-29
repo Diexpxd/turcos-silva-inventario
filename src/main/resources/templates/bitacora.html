@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Bitácora')}"></head>
+<body>
+<header th:replace="~{fragmentos :: menu('bitacora')}"></header>
+<main>
+<div th:replace="~{fragmentos :: avisos}"></div>
+<p th:if="${error}" class="aviso error" th:text="${error}"></p>
+
+<section>
+  <h2>Bitácora</h2>
+  <p>Cada alta, cambio, movimiento, venta, conteo y respaldo, con quién lo hizo y cuándo.
+     Sin fechas se muestran los 300 más recientes.</p>
+  <form class="filtro" th:action="@{/bitacora}" method="get">
+    <label>Desde <input type="date" name="desde" th:value="${desde}"></label>
+    <label>Hasta <input type="date" name="hasta" th:value="${hasta}"></label>
+    <button>Filtrar</button>
+  </form>
+  <p th:if="${registros.isEmpty()}">No hay registros en estas fechas.</p>
+  <table th:if="${!registros.isEmpty()}">
+    <tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Detalle</th></tr>
+    <tr th:each="r : ${registros}">
+      <td th:text="${#temporals.format(r.fecha, 'yyyy-MM-dd HH:mm')}"></td>
+      <td th:text="${r.usuario}"></td><td th:text="${r.accion}"></td><td th:text="${r.detalle}"></td>
+    </tr>
+  </table>
+</section>
+</main>
+</body>
+</html>
